@@ -126,6 +126,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+
+
 document.addEventListener("DOMContentLoaded", () => {
   const backToTopBtn = document.getElementById("back-to-top");
 
@@ -142,5 +144,84 @@ document.addEventListener("DOMContentLoaded", () => {
       top: 0,
       behavior: "smooth"
     });
+  });
+});
+
+const slider = document.querySelector('.logos-empresas');
+
+// Duplicar logos para loop infinito
+slider.innerHTML += slider.innerHTML;
+
+let isDown = false;
+let startX;
+let scrollLeft;
+let autoScrollInterval;
+
+// Función de auto-scroll
+function autoScroll() {
+  slider.scrollLeft += 1;
+
+  // Loop infinito
+  if (slider.scrollLeft >= slider.scrollWidth / 2) {
+    slider.scrollLeft = 0;
+  }
+}
+
+// Iniciar auto-scroll
+autoScrollInterval = setInterval(autoScroll, 20);
+
+// Arrastrar con el mouse
+slider.addEventListener('mousedown', (e) => {
+  isDown = true;
+  slider.classList.add('dragging');
+  startX = e.pageX - slider.offsetLeft;
+  scrollLeft = slider.scrollLeft;
+
+  // Pausar auto-scroll mientras arrastras
+  clearInterval(autoScrollInterval);
+});
+
+slider.addEventListener('mouseleave', () => {
+  if (!isDown) return;
+  isDown = false;
+  slider.classList.remove('dragging');
+  autoScrollInterval = setInterval(autoScroll, 20);
+});
+
+slider.addEventListener('mouseup', () => {
+  isDown = false;
+  slider.classList.remove('dragging');
+  autoScrollInterval = setInterval(autoScroll, 20);
+});
+
+slider.addEventListener('mousemove', (e) => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - slider.offsetLeft;
+  const walk = (x - startX) * 2; // velocidad
+  slider.scrollLeft = scrollLeft - walk;
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const scrollElements = document.querySelectorAll(".scroll-anim");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1
+  });
+
+  scrollElements.forEach(el => {
+    observer.observe(el);
+    // Mostrar elementos ya visibles al cargar
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      el.classList.add("visible");
+      observer.unobserve(el);
+    }
   });
 });
