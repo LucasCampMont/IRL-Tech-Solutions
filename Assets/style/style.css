@@ -21,56 +21,8 @@ body::before {
     z-index: -1;
 }
 
-/* Sidebar fija a la izquierda */
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 220px;
-    background-color: #0b111a;
-    padding: 2rem 1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    z-index: 10;
-    overflow-y: auto;
-}
 
-.sidebar .logo img {
-    width: 150px;
-    border-radius: 10px;
-}
-
-.sidebar ul {
-    list-style: none;
-    padding: 0;
-    width: 100%;
-}
-
-.sidebar ul li {
-    margin-bottom: 1rem;
-}
-
-.sidebar ul li a {
-    color: #f4f6fa;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1.1rem;
-    display: block;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    transition: background-color 0.3s ease;
-}
-
-.sidebar ul li a:hover {
-    background-color: #1976d2;
-}
-
-/* Contenido principal */
 main {
-    margin-left: 220px;
     padding: 2rem 3rem;
     background-color: transparent;
     z-index: 5;
@@ -152,6 +104,9 @@ main {
 .flex-seccion-1 {
     max-width: 600px;
     margin-left: 2rem;
+    background-color: rgba(0, 0, 0, 0.5); /* negro semitransparente */
+    padding: 20px;
+    border-radius: 10px; /* opcional, para que se vea más estético */
 }
 
 .flex-seccion-1 h2 {
@@ -502,27 +457,14 @@ main {
     min-width: 200px;
 }
 
-/* Footer */
-.footer {
-    background-color: #0b111a;
-    color: #f4f6fa;
-    padding: 20px 0;
-    text-align: center;
-    margin-top: 2rem;
-    justify-content:center;
-}
-
 .footer {
     background-color: #0b111a;
     color: #f4f6fa;
     padding: 20px 0;
     margin-top: 2rem;
     text-align: center;
-
-    /* Ajuste para respetar el espacio del sidebar */
-    margin-left: 200px;
-    width: calc(100% - 200px);
 } 
+
 .texto-footer a {
     color: #1976d2;
     text-decoration: none;
@@ -539,32 +481,6 @@ main {
         margin-left: 0;
         padding: 2rem 1rem;
     }
-
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-        flex-direction: row;
-        justify-content: space-around;
-        padding: 1rem;
-        overflow: visible;
-    }
-
-    .sidebar .logo img {
-        width: 100px;
-        margin-right: 1rem;
-    }
-
-    .sidebar ul {
-        display: flex;
-        gap: 1rem;
-        width: auto;
-    }
-
-    .sidebar ul li {
-        margin-bottom: 0;
-    }
-
     .portada-consultora {
         height: auto;
         padding-top: 80px;
@@ -629,6 +545,10 @@ main {
     margin-left: 0 !important;
     width: 100% !important;
   }
+
+
+
+
 }
 
 .btn-outline-light:hover {
@@ -640,32 +560,6 @@ main {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.05); }
 }
-
-/* Ocultar toggle en desktop */
-.menu-toggle {
-  display: none;
-  position: fixed;
-  top: 15px;
-  left: 15px;
-  background: transparent;
-  border: none;
-  z-index: 20;
-  cursor: pointer;
-}
-
-/* Toggle y sidebar móvil */
-/* Toggle button visible en móvil */
-.menu-toggle {
-  display: none;
-  position: fixed;
-  top: 15px;
-  left: 15px;
-  background: transparent;
-  border: none;
-  z-index: 20;
-  cursor: pointer;
-}
-
 
 .seccion-empresas{
     background-color: #0b111a;
@@ -794,52 +688,7 @@ main {
 }
 
 
-@media (max-width: 768px) {
-  /* Mostrar toggle */
-  .menu-toggle {
-    display: block;
-  }
 
-  /* Sidebar inicialmente oculto fuera de pantalla */
-  .sidebar {
-    position: fixed;
-    top: 0;
-    left: -220px; /* oculto a la izquierda */
-    height: 100vh;
-    width: 220px;
-    flex-direction: column;
-    align-items: flex-start; /* links a la izquierda */
-    justify-content: flex-start;
-    padding-top: 80px; /* espacio para el botón */
-    background-color: #0b111a;
-    transition: left 0.3s ease;
-    overflow-y: auto;
-    z-index: 15;
-  }
-
-  /* Cuando se abre el menú */
-  .sidebar.active {
-    left: 0;
-    box-shadow: 2px 0 8px rgba(0,0,0,0.5);
-  }
-
-  /* Links apilados verticalmente dentro del sidebar */
-  .sidebar ul {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 1rem;
-  }
-
-  .sidebar ul li {
-    margin-bottom: 0; /* ya el gap se encarga del espacio */
-  }
-
-  .sidebar ul li a {
-    text-align: left;
-    width: 100%;
-    padding: 0.8rem 1rem;
-  }
 
   /* Contenido principal */
   main {
@@ -847,8 +696,4 @@ main {
     transition: margin-left 0.3s ease;
   }
 
-  main.shifted {
-    margin-left: 220px; /* opcional, si quieres que el contenido se corra */
-  }
-}
 
